@@ -25,7 +25,7 @@ export(Resource) var distribution setget set_distribution
 
 # This function is called every time the user change its value from the inspector
 # or every time another script changes the jitter value.
-func set_jitter(val) -> void:
+func set_jitter(val):
 	# We assign jitter with its new value
 	jitter = val
 
@@ -37,7 +37,7 @@ func set_jitter(val) -> void:
 
 # The distribution setter. Here we only process the new value if it actually
 # inherits from the ScatterDistribution base class
-func set_distribution(val) -> void:
+func set_distribution(val):
 	if val is ScatterDistribution:
 		distribution = val
 
@@ -54,7 +54,7 @@ func set_distribution(val) -> void:
 
 # Called once before scattering everything. It's a good idea to reset your distribution
 # as well to get repeatable results for a given seed.
-func reset() -> void:
+func reset():
 	# Create a default distribution if there isn't any
 	if not distribution:
 		self.distribution = DistributionUniform.new()
@@ -67,6 +67,6 @@ func reset() -> void:
 
 # This function is called by the ScatterLogic. It can return anything. Here
 # it returns the jitter offset.
-func get_result(item : ScatterItem) -> Vector3:
+func get_result(item : ScatterItem):
 	return distribution.get_vector3() * jitter
 ```
