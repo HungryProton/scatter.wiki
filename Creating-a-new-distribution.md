@@ -9,8 +9,7 @@ You can take a look at the [other distributions](https://github.com/HungryProton
 ``` gdscript
 tool
 
-# Extends the base class to access common variables like random_seed. But if you
-# know what you are doing, you don't have to thanks to GDscript's duck typing.
+# Extends the base class to access common variables like random_seed
 extends ScatterDistribution
 
 # Give it a unique name, preferably starting with 'Distribution' so you can find
