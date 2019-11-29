@@ -1,4 +1,4 @@
-# Getting started
+# Quick and simple setup
 + Add a **ScatterMultimesh** node to your tree
 + Add a **ScatterItem** node as a child of the ScatterMultimesh
 
