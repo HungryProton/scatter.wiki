@@ -1,10 +1,10 @@
-## Quick setup guide
-+ [Installation](https://github.com/HungryProton/scatter/wiki/Installation)
-+ [Getting started](https://github.com/HungryProton/scatter/wiki/Getting-started)
-
 ## Important considerations
 + [Duplicating Godot nodes](https://github.com/HungryProton/scatter/wiki/Warning-about-duplicating-nodes)
 + [Multimesh and Duplicates](https://github.com/HungryProton/scatter/wiki/Multimesh-and-Duplicates)
+
+## Quick setup guide
++ [Installation](https://github.com/HungryProton/scatter/wiki/Installation)
++ [Getting started](https://github.com/HungryProton/scatter/wiki/Getting-started)
 
 # Advanced usage
 + [ScatterItem node](https://github.com/HungryProton/scatter/wiki/Scatter-Items)
