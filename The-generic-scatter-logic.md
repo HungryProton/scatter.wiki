@@ -1,6 +1,12 @@
-![scatter_logic_generic](https://user-images.githubusercontent.com/52043844/69902929-5bd49480-1393-11ea-83bf-348980d47b25.png)
+## Overview
 
-This is the default logic assigned by default when creating a Scatter node. If fills the inside of the path with instances.
+This is the default logic assigned by default when creating a Scatter node. If fills the inside of the path with instances. Use it to get results like this 
+
+![grass](https://user-images.githubusercontent.com/52043844/69903248-609b4780-1397-11ea-9d45-a14e854598bb.png)
+
+## Parameters
+
+![scatter_logic_generic](https://user-images.githubusercontent.com/52043844/69902929-5bd49480-1393-11ea-83bf-348980d47b25.png)
 
 + **Items Amount**
   - The total number of instances you want to draw on screen
