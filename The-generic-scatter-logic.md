@@ -1,25 +1,6 @@
-## Overview
-This is the default logic assigned by default when creating a Scatter node. If fills the inside of the path with instances.
-
-## Common parameters
-
 ![scatter_logic_generic](https://user-images.githubusercontent.com/52043844/69902929-5bd49480-1393-11ea-83bf-348980d47b25.png)
 
-+ **Polygon Resolution**
-  - This one comes from **PolygonPath**. 
-  - Defines the resolution of the polygon used to calculate if a point is inside a path or not.
-  - You probably won't have to change it.
-+ **Curve**
-  - This resource holds the Curve you draw in the viewport.
-+ **Copy Parent Curve**
-  - If your Scatter Node is a child of another node that inherits PolygonPath (These include **ScatterDuplicates**, **ScatterMultimesh** and **PolygonMesh**, then it will use the parent's curve instead of its own curve.
-+ **Continuous Update**
-  - If set to true, the Scatter node with regenerate the scattering each frame. 
-  - It is more of a debug tool than an actual feature.
-  - Its useful when changing a parameter that can't trigger the update itself, like the Height curve for example, or if your path is animated somehow (I don't even know if its possible).
-  - Do not turn this On if you have a very high amount of instances as it may slow down the entire editor.
-
-## Generic Logic parameters
+This is the default logic assigned by default when creating a Scatter node. If fills the inside of the path with instances.
 
 + **Items Amount**
   - The total number of instances you want to draw on screen
