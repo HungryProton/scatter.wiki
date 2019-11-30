@@ -40,6 +40,8 @@ This resource also split position, rotation and scale parameters in three sub re
   - Same but upward. 
   - That's only useful if some geometry sticks above the grid plane, like rocks, and you want your items to cover it as well.
   - The raycast is not fired upward, it's rather an offset of the raycast shot downwards.
++ **Distribution**
+  - The Random Number Generator used by the position profile
 
 ### Rotation profile (Simple)
 
@@ -52,6 +54,8 @@ This resource also split position, rotation and scale parameters in three sub re
   - 0 means no rotation at all, all the instances will face the same direction.
   - Each value represents a different axis.
   - The higher the value, the higher the rotation on a given axis.
++ **Distribution**
+  - The Random Number Generator used by the rotation profile
 
 ### Scale profile (Simple)
 
@@ -62,4 +66,5 @@ This resource also split position, rotation and scale parameters in three sub re
 + **Randomness**
   - 0 means each instance have the same default scale a given axis.
   - The higher the value the higher the difference in scale between each instance.
-
++ **Distribution**
+  - The Random Number Generator used by the scale profile
