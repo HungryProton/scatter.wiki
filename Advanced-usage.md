@@ -1,0 +1,2 @@
+Pages in this section describes in details what each parameter does.
+By default the add-on ships with two Logic resources : The generic one that's applied by default, useful to scatter items inside an area, and the Wall logic that's a custom one to create cliffs, walls or anything vertical.
