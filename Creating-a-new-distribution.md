@@ -34,9 +34,9 @@ func get_float():
 # range_1d that are initialized by the Logic class. You are free to take them
 # in consideration, or to ignore them completely.
 #
-# range_1d are used for get_int and get_float
-# range_x, range_y, range_z are used for Vectors.
-# The min value is stored in the x member, max value in y
+# range_1d is used for get_int and get_float.
+# range_x, range_y, range_z are used for get_vector2 and get_vector3.
+# The min value is stored in the x member, max value in y.
 func get_int():
 	return _rand.randi_range(range_1d.x, range_1d.y)
 
@@ -48,7 +48,7 @@ func get_vector3():
 	v.z = get_float()
 	return v
 
-# Other functions can be overrided as well
+# Other functions can be overrode as well
 # get_int_range(min, max)
 # get_float_range(min, max)
 
