@@ -1,6 +1,6 @@
-If you can't retrofit your custom logic in a profile of the Generic scatter logic, then you need to create a whole ScatterLogic yourself.
+If you can't retrofit your custom logic in a profile of the Generic scatter logic, then you need to create a whole **ScatterLogic** yourself.
 
-Your ScatterLogic should override the `get_next_transform()` function to return a new transform each time.
+Your **ScatterLogic** should override the `get_next_transform()` function to return a new transform each time.
 
 
 ``` gdscript
@@ -9,11 +9,11 @@ tool
 # Extends from the ScatterLogic base class
 extends ScatterLogic
 
-# Give it a custom name, I recommend starting it with Scatter so it's easier
+# Give it a name, I recommend starting it with "ScatterLogic" so it's easier
 # to find in the resource menu
 class_name ScatterLogicCustom
 
-# Let the users set how many instances they want. You an also ommit this and
+# Let the users set how many instances they want. You an also omit this and
 # calculate the value yourself
 export(int) var items_amount : int = 10 setget set_items_amount
 
@@ -25,9 +25,12 @@ func set_items_amount(val):
 	# Ignore if the instance count is negative
 	if val > 0:
 		items_amount = val
-		# Assign the right value to amount, this is important /!\
+		# /!\ Assign the right value to amount, this is important /!\
+              # The Scatter script doesn't care about the exported variables so 
+              # this one is the only one actually used
 		amount = val
-		# Notify the ScatterBase that the scattering to be updated again
+		# Notify the ScatterBase it should regenerate all the transforms and
+              # reposition all the instances.
 		notify_update()
 
 func set_distribution(val):
@@ -36,7 +39,7 @@ func set_distribution(val):
 		distribution = val
 
 		# Because the distribution is a resource, we want to regenerate the
-		# scattering if the user changes the seed for example. So we listent
+		# scattering if the user changes the seed for example. So we listen
 		# to the parameter_updated signal that every ScatterResource should
 		# emit when a parameter is updated.
 		_listen_to_updates(distribution)
@@ -51,12 +54,12 @@ func init(node : PolygonPath):
 	.init(node)
 	amount = items_amount
 
-	# Create a distribution if there is none. calling self.distribution actually
+	# Create a distribution if there is none. Calling self.distribution actually
 	# triggers the setget above.
 	if not distribution:
 		self.distribution = DistributionUniform.new()
 
-	# Reset the RNG to have reproductible results for a given seed
+	# Reset the RNG to have reproducible results for a given seed
 	distribution.reset()
 	
 	# The bounding box method is used to limit the values of get_vector2 and get_vector3
@@ -79,8 +82,8 @@ func get_next_transform(item : ScatterItem, index = -1):
 	t = t.rotated(Vector3.RIGHT, rotation.x)
 	t = t.rotated(Vector3.UP, rotation.y)
 	t = t.rotated(Vector3.BACK, rotation.z)
-	# I didn't used t.translated because no matter where I put it, it always
-	# give wrong results. I ended up changing the origin instead.
+	# I didn't use t.translated because no matter where I put it, it always
+	# gives wrong results. I ended up changing the origin instead.
 	t.origin = position
 	return t
 
@@ -102,14 +105,16 @@ func _get_position(item):
 
 func _get_rotation(item):
 	# Get random euler angles between -180 and 180°
-	var rotation = distribution.get_vector3() * Vector3(180.0, 180.0, 180.0)
+	var rotation = distribution.get_vector3().normalized() * Vector3(180.0, 180.0, 180.0)
+
 	# If the instance source scene has an initial rotation, check if we should apply it
 	if not item.ignore_initial_rotation:
 		rotation += item.initial_rotation
 
 func _get_scale(item):
 	# Get a random scale, use the ScatterItem scale modifier
-	var scale = distribution.get_vector3() * item.scale_modifier
+	var scale = distribution.get_vector3().normalized() * item.scale_modifier
+
 	# Same for the scaling
 	if not item.ignore_initial_scale:
 		scale *= item.initial_scale
