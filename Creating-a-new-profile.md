@@ -15,7 +15,7 @@ class_name ProfileJitterSimple
 # The parent logic will add it to the transform to give it a jiterring effect.
 
 # You can export any variables you want. Here we will define how strong the
-# jitter should be. It default at zero, which means not jitter.
+# jitter should be. It default at zero.
 export(Vector3) var jitter : Vector3 = Vector3.ZERO setget set_jitter
 
 # We will also use a new distribution instead of using Godot's built in RNG
@@ -32,7 +32,7 @@ func set_jitter(val):
 	# This method comes from the ScatterResource base class. It simply emits a
 	# signal to notify the owner that a parameter changed and it should probably
 	# regenerate the item scattering. If you don't want to trigger the item
-	# scattering, dont call this method.
+	# scattering, don't call this method.
 	notify_update()
 
 # The distribution setter. Here we only process the new value if it actually
@@ -42,11 +42,11 @@ func set_distribution(val):
 		distribution = val
 
 		# You can check safe_connect implementation in src/common.gd.
-		# It's simply another way to call node.connect(args), but with an extra check
-		# Because the Distribution is another resource, we want to listen to its updates
+		# It's simply another way to call node.connect(args), but with an extra check.
+		# Because the Distribution is another resource, we want to listen to its updates.
 		# If the user changes the seed, we want to regenerate the scattering.
 		# Also I'm not sure if this is actually the best way so if you know better
-		# than me, plese tell me!
+		# please tell me!
 		ScatterCommon.safe_connect(distribution, "parameter_updated", self, "notify_update")
 
 		# Then regenerate everything because we got a new distribution
@@ -62,7 +62,7 @@ func reset():
 	# Reset the distribution RNG
 	distribution.reset()
 
-	# Set the distribution range to only returns numbers between -1 and 1
+	# Set the distribution range to only return numbers between -1 and 1
 	distribution.set_range(Vector2(-1.0, 1.0))
 
 # This function is called by the ScatterLogic. It can return anything. Here
