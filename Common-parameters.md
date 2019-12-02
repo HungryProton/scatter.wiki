@@ -8,6 +8,7 @@ These parameters are present on both **ScatterDuplicates** and **ScatterMultimes
   - You probably won't have to change it.
 + **Curve**
   - This resource holds the Curve you draw in the viewport.
+  - This parameter also comes from **PolygonPath**
 + **Copy Parent Curve**
   - If your Scatter Node is a child of another node that inherits PolygonPath (These include **ScatterDuplicates**, **ScatterMultimesh** and **PolygonMesh**, then it will use the parent's curve instead of its own curve.
 + **Continuous Update**
