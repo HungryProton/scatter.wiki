@@ -29,6 +29,7 @@ This resource also split position, rotation and scale parameters in three sub re
   - The raycast is not fired upward, it's rather an offset of the raycast shot downwards.
 + **Distribution**
   - The Random Number Generator used by the position profile
+  - Default to **DistributionUniform**
 
 ### Rotation profile (Simple)
 
@@ -43,6 +44,7 @@ This resource also split position, rotation and scale parameters in three sub re
   - The higher the value, the higher the rotation on a given axis.
 + **Distribution**
   - The Random Number Generator used by the rotation profile
+  - Default to **DistributionUniform**
 
 ### Scale profile (Simple)
 
@@ -55,3 +57,4 @@ This resource also split position, rotation and scale parameters in three sub re
   - The higher the value the higher the difference in scale between each instance.
 + **Distribution**
   - The Random Number Generator used by the scale profile
+  - Default to **DistributionUniform**
