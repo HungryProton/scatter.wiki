@@ -33,13 +33,13 @@ Performance wise, you could expect from a mid/high range graphic card (like an A
 
 ### Warning about Multimesh
 
-In 3D rendering, there is a thing called **Frustum Culling**. Everything that's outside the camera's field of view will not be rendered to save GPU resources. However, if a tiny portion of the item is visible, the rendered  have no choice but to render it completely and this is important with Multimesh nodes. 
+In 3D rendering, there is a thing called **Frustum Culling**. Everything that's outside the camera's field of view will not be rendered to save GPU resources. However, if a tiny portion of the item is visible, the renderer have no choice but to render it completely and this is important with Multimesh nodes. 
 
-Because it's a single draw call,t he whole Multimesh is treated as a single object. Which means, **every** instances will be rendered even if a single one of them is visible. If absolutely **no instances** are visible, then nothing gets rendered.
+Because it's a single draw call, the whole Multimesh is treated as a single object. Which means, **every** instances will be rendered even if only a single one of them is visible. If absolutely **no instances** are visible, then nothing gets rendered.
 
 This is important because it means that using the Scatter node to cover a very large area will likely worsen the performance instead of improving it.
 
 ### Conclusion
-If your plan is to cover your large open (or infinite) world with grass, this addon will probably not fit. However, if your levels are on the smaller side and you are hand authoring everything, this will definitely save you some precious time.
+If your plan is to cover your large open (or infinite) world with grass, this add-on will probably not fit. However, if your levels are on the smaller side and you are hand authoring everything, this will definitely save you some precious time.
 
 
