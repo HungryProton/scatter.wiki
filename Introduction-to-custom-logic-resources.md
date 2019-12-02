@@ -1,6 +1,6 @@
 ## Who this guide is for ?
 
-If you are familiar with GDScript and the Godot editor usually work, you understand what a signal is and the basics of OOP you should be fine.
+If you are familiar with GDScript and how the Godot editor usually work, you understand what a signal is and the basics of OOP, then you should be fine.
 
 Please keep in mind that even though a lot of work was done to simplify this process as much as possible, it is still a hard and time consuming task.
 
