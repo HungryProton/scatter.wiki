@@ -1,6 +1,6 @@
 # Be careful when you duplicate a node in Godot
 
-In the Scatter add-on, a lot of nodes contains smaller pieces of data called **Resources**.
+In Godot, some nodes contains smaller pieces of data called **Resources**.
 
 Imagine a node, owning a resource like this : 
 
@@ -16,7 +16,13 @@ By default, you will end up in this situation instead:
 
 ![duplicate_reality](https://user-images.githubusercontent.com/52043844/69902618-2da18580-1390-11ea-915f-796decb37654.png)
 
-And it may not be what you wanted. In Scatter, the Curve is a resource, the Logic is a resource, and unless you want to share these between multiple nodes (which works perfectly fine too if you need it), then you need to make sure these resources are duplicated as well. Two ways to do it:
+And it may or may not be what you wanted. In Scatter, the Curve is a resource, the Multimesh (inside the multimesh instance) is a resource, and unless you want to share these between multiple nodes (which works perfectly fine too if you need it), then you need to make sure they are duplicated as well.
+
+**By default, Scatter takes care of duplicating everything for you**
+
+But it relies on a workaround because the duplication event is not exposed, so in rare situations the resources may end up being shared.
+
+Two ways to ensure resources are duplicated:
 
 Either click on the white arrow to reset the parameter or click the down arrow and select a new resource type in the menu. This will create a new blank resource but the resources inner parameters will be reset as well.
 
