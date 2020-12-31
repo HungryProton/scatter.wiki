@@ -29,7 +29,7 @@ it will create two MultiMesh nodes, one for each.
 
 ### How does it impact performance ?
 
-Performance wise, you could expect from a mid/high range graphic card (like an AMD Vega 56 or a Nvidia 1060) to support around 600k instances of a simple mesh made of 24 triangles before getting significant frame drops. Without using instancing, this number drops around 4k or less.
+Performance wise, you could expect from a mid/high range graphic card (like an AMD Vega 56 or a Nvidia 1060) to support around 60k instances of a simple mesh made of 24 triangles before getting significant frame drops. Without using instancing, this number drops around 4k or less.
 Of course, many, many parameters could influence these numbers, these are simply there to give you a rough idea of what to expect.
 
 
