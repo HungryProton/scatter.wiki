@@ -1,3 +1,17 @@
+![modifier_stack](https://user-images.githubusercontent.com/52043844/103406914-b1620e80-4b5c-11eb-8989-d868fcae00c7.png)
+
+The biggest change with V2 is the new **Modifier stack**. You can find it in the inspector when a `Scatter` node is selected.
+Scatter uses a pool of transforms to know where to create new items in your scene. The modifiers run from top to
+bottom, each of them affect these transforms in a specific way. Depending on which modifiers you use in which order, 
+you can end up with very different results.
+
+Each modifier also have their own parameters you can tweak by expanding their UI using the arrow on the left.  
+![parameters](https://user-images.githubusercontent.com/52043844/103406951-da829f00-4b5c-11eb-8297-cd333969199e.png)
+
+To add a new modifier to the stack, simply press the `Add Modifier` button to bring up this popup:  
+![image](https://user-images.githubusercontent.com/52043844/103151426-586e3100-477e-11eb-940a-820dd406a45d.png)
+
+
 There are 3 types of modifiers:
 
 + **Distribute**
