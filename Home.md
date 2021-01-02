@@ -1,3 +1,11 @@
-# This wiki is outdated
+# Scatter add-on wiki
 
-I'll update it later
+This wiki relates to the second version of Scatter.
+
+## Important considerations
++ [Duplicating Godot nodes](https://github.com/HungryProton/scatter/wiki/Warning-about-duplicating-nodes)
++ [Multimesh and Duplicates](https://github.com/HungryProton/scatter/wiki/Multimesh-and-Duplicates)
+
+# Using the addon
++ [Installation and basic setup](https://github.com/HungryProton/scatter/wiki/Installation-and-basic-setup)
++ [Modifiers](https://github.com/HungryProton/scatter/wiki/Modifiers)
