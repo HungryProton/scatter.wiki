@@ -7,5 +7,5 @@
 + [Modifiers](https://github.com/HungryProton/scatter/wiki/Modifiers)
 + [Using presets](https://github.com/HungryProton/scatter/wiki/Using-presets)
 
-# Modifying the add-on
+## Modifying the add-on
 + [Contribution Guide](https://github.com/HungryProton/scatter/wiki/Contribution-guide)
