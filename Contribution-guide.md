@@ -36,7 +36,7 @@ tool
 extends "base_modifier.gd"
 
 
-export(float) var user_value = 1.0
+export(float) var user_value = 1.0 # This will automatically appear in the modifier UI
 
 
 func _init() -> void:
@@ -59,6 +59,21 @@ func _process_transforms(transforms, _global_seed : int) -> void:
 + **Extends** from `.base_modifier.gd`.
 + Change the `display_name` in `_init`
 + Override the `_process_transforms` method. This is called from the parent class to run your custom logic.
+
+### Export warning
+When you export a variable from a Modifier, it's user interface will adapt to display them to the user.
+However, not everything is supported.
+
++ You have to use this syntax `export(type) var my_var`
++ Do **not** use `export var my_var: type`
+  - This doesn't work for reasons I don't understand.
++ Export hints are only supported for `int` and `float`, they will be ignored for other types.
++ Only the following types are supported:
+  - `bool`
+  - `int`
+  - `float`
+  - `string`
+  - `vector3`
 
 ### Custom logic
 
