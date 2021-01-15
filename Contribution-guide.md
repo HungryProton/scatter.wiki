@@ -1,5 +1,3 @@
-# This page is under construction
-
 ## Style
 + **Prefer clarity above all**
   - Just because something can be written in a single line doesn't mean it's easier to understand.
