@@ -9,7 +9,6 @@
   - Respect this spacing convention for the `:` and `:=` operator.
     + `var myvar: float`
     + `var myvar := 1.0`
-  - **One exception** is the modifiers export type, see the Modifiers section below.
 
 + **Avoid trailing spaces**
   - If you're using the Godot code editor, go to your `Editor Settings` under `Text Editor > Files` enable the `Trim Trailing Whitespace On Save` option.
@@ -36,7 +35,7 @@ tool
 extends "base_modifier.gd"
 
 
-export(float) var user_value = 1.0 # This will automatically appear in the modifier UI
+export var user_value := 1.0 # This will automatically appear in the modifier UI
 
 
 func _init() -> void:
@@ -64,16 +63,22 @@ func _process_transforms(transforms, _global_seed : int) -> void:
 When you export a variable from a Modifier, it's user interface will adapt to display them to the user.
 However, not everything is supported.
 
-+ You have to use this syntax `export(type) var my_var`
-+ Do **not** use `export var my_var: type`
-  - This doesn't work for reasons I don't understand.
-+ Export hints are only supported for `int` and `float`, they will be ignored for other types.
-+ Only the following types are supported:
++ The following types are supported:
   - `bool`
   - `int`
   - `float`
   - `string`
   - `vector3`
+  - `vector2`
+
++ `int` and `float` support the range hints
+  - `export(float, 0.0, 1.0)` will constrain the value between 0 and 1. int also support this.
++ `string` supports the following hints:
+  - `export(String, "File")` - Shows a dialog file
+  - `export(String, "Texture")` - Same as File, but displays a preview of the picture
+  - `export(String, "Curve")` - Workaround because exporting a Curve resource directly doesn't work.
+    + You can use the `string_to_curve` method in the `src/common/util.gd` file to convert it to a Curve object.
+
 
 ### Custom logic
 
