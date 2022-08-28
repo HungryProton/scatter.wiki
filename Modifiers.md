@@ -156,6 +156,12 @@ to your own needs), open a proposal in the issues' tracker.
   - `Floor Direction`
     + Defaults to the Down axis. You can change this value if you want to project transforms side ways toward a wall for example.
 
++ **Relax**
+  - Increase the distance between close transforms. Finds the closest neighboring for each transform and moves it in the opposite direction.
+  - The process is repeated `Iterations` number of times. The first time each transform is moved by `Offset Step`. Each iteration the step size is multiplied by `Consecutive Step Multiplier`.
+  - For scatters with many transforms this might be very slow.
+
+
 ## Remove Modifiers
 
 + **Exclude From Path**
