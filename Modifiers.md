@@ -47,6 +47,14 @@ to your own needs), open a proposal in the issues' tracker.
   - `Z Spacing`
     + How much space between each transforms along the Z axis
 
++ **Distribute Inside (Poisson)**
+  - Same as `Distribute Inside (Random)` except this time, points are scatted using Poisson disk sampling. Anything outside the curve
+  will be ignored. This is a relatively slow algorithm so it might take some time for larger areas.
+  - `Distribution Radius`
+    + The minimum allowed distance between transforms
+  - `Distribution Retries`
+    + The number of times a random transform is selected to find a valid position. After this many unsuccessful tries the transform is skipped.
+
 + **Distribute Along Path (Random)**
   - Randomly sample points along the path to create transforms along.
   - `Override Global Seed`
@@ -64,8 +72,17 @@ to your own needs), open a proposal in the issues' tracker.
   - `Interval`
     + How much space between each transforms placed along the curve.
   - `Align to Path`
-    + Rotate each transforms around the Y axis so their forward Z axis follow the path.
+    + Rotate each transforms around the Y axis so their forward Z axis follows the path.
     + This may or may not change later to accomodate more axes.
+
++ **Distribute Along Path (Poisson)**
+  - Place transforms around path with Poisson disk sampling.
+  - Same as `Distribute Inside (Poisson)` but instead of distributing inside the curve it distributes transforms around it up to a distance.
+  - `Width`
+    + The maximum distance a transform can be from the path.
+  - `Align to Path`
+    + Rotate each transforms around the Y axis so their forward Z axis follows the path.
+
 
 ## Edit Modifiers
 
@@ -96,6 +113,31 @@ to your own needs), open a proposal in the issues' tracker.
     for more details about each parameters.
   - `Scale`
     + Maximum possible scale offset on each axis.
+
++ **Randomize Rotation**
+  - Apply a different random rotation to each transform. 
+  - `Override Global Seed`
+    + If enabled, the global seed defined on the Scatter node itself will be ignore and a local seed will be used instead
+  - `Custom Seed`
+    + If `Override Global Seed` is enabled, this seed will be used instead.
+  - `Local Space`
+    + The position offset will be applied in local space
+  - `Rotation`
+    + Maximum possible rotation offset on each axis.
+  - `Snap angle`
+    + Force the random rotations to be a multiple of this angle. 
+
++ **Clusterize**
+  - Apply a mask texture to the transforms. 
+  - `Mask Scale`
+    + How many pixels of the mask image are in a world unit.
+  - `Mask Offset`
+    + Offset of the mask image in pixels.
+  - `Rotation`
+    + Rotation of the mask image in degrees.
+  - `Remove Below`
+    + Cutoff value of the mask image.
+ 
 
 + **Project On Floor**
   - Casts a ray from the transform current position towards the floor. If it hits a collider, the transform is moved where the
